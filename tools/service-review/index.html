@@ -189,6 +189,19 @@ html[dir="rtl"] .blk.open .bh .chev svg{transform:scaleX(-1) rotate(90deg)}
 .tt.on{opacity:1;transform:translateY(0)}
 
 /* ───────── dashboard ───────── */
+.demohd{max-width:1120px;margin:0 auto;padding:26px var(--gut) 6px}
+.demohd .card{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:22px 26px;border-radius:18px;
+  background:var(--accent-soft);border:1px solid var(--accent-line)}
+.demohd .tx{flex:1;min-width:260px}
+.demohd .eb{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.demohd h2{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:4px 0 6px}
+.demohd p{font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.5;max-width:56ch}
+.bigcta{height:54px;padding:0 28px;border-radius:14px;font-size:16px;gap:10px;box-shadow:0 8px 22px rgba(53,51,205,.28)}
+.bigcta svg{width:18px;height:18px}
+.demoft{max-width:1120px;margin:0 auto;padding:22px var(--gut) 60px}
+.demoft .card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:34px 22px;border-radius:18px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.demoft h2{font-size:22px;font-weight:800;letter-spacing:-.025em}
+html[dir="rtl"] .bigcta svg,html[dir="rtl"] #btn-build svg{transform:scaleX(-1)}
 .dash{max-width:1120px;margin:0 auto;padding:0 var(--gut);position:relative}
 .dpage{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 26px 18px;
   box-shadow:0 10px 36px rgba(16,16,20,.06);overflow:hidden;width:100%}
@@ -284,6 +297,9 @@ em.u{font-style:normal;font-size:.82em;color:var(--ink-hint);margin-inline-end:4
 /* arabic */
 html[dir="rtl"] .q,html[dir="rtl"] .top h1,html[dir="rtl"] .dh h3,html[dir="rtl"] .brk h3{letter-spacing:0;line-height:1.35}
 html[dir="rtl"] *{letter-spacing:0!important}
+.demo .vbar,.demo #v-build,.demo .brk .bn{display:none}
+.demo #v-dash .brk{border-top:0;padding-top:14px}
+.demo .brk h3{flex:1}
 html[dir="rtl"] .sr h4{line-height:1.4}
 html[dir="rtl"] body{line-height:1.7}
 html[dir="rtl"] .go-wide svg,html[dir="rtl"] .rtlflip{transform:scaleX(-1)}
@@ -325,16 +341,19 @@ body{font-family:'Manrope','Cairo',system-ui,-apple-system,sans-serif}
 
 /* ───────── print / PDF pages: built off-screen, one A4 landscape page each ───────── */
 .printhost,.pdfhost{display:none}
-.printhost.measure,.pdfhost.measure{display:block;position:absolute;left:-99999px;top:0;width:1120px}
-.printhost .dpage,.pdfhost .dpage{width:1120px;max-width:none;box-shadow:none}
+.printhost.measure,.pdfhost.measure,.probehost{display:block;position:absolute;left:-99999px;top:0;width:940px}
+.printhost .dpage,.pdfhost .dpage,.probehost .dpage{width:940px;max-width:none;box-shadow:none}
+.printhost .dpage,.pdfhost .dpage{height:1362px;box-sizing:border-box;display:flex;flex-direction:column}
+.printhost .dpage>*,.pdfhost .dpage>*{flex:none}
+.printhost .dfoot,.pdfhost .dfoot{margin-top:auto}
 .pdfhost .dpage{border:0;border-radius:0}
 .pdfhost .dpage::before{margin:0 -26px 20px}
 @media print{
-  @page{size:A4 landscape;margin:9mm}
+  @page{size:A4 portrait;margin:9mm}
   html,body{background:#fff;height:auto}
   body>*:not(.printhost){display:none!important}
   .printhost{display:block!important;position:static!important;left:auto!important;width:auto!important}
-  .printhost .apage{width:1054px;height:725px;overflow:hidden;position:relative;break-after:page;page-break-after:always}
+  .printhost .apage{width:725px;height:1054px;overflow:hidden;position:relative;break-after:page;page-break-after:always}
   .printhost .apage:last-child{break-after:auto;page-break-after:auto}
   .printhost .dpage{border:0;border-radius:0;box-shadow:none;transform-origin:top left}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -354,6 +373,7 @@ body{font-family:'Manrope','Cairo',system-ui,-apple-system,sans-serif}
   <a class="lng" id="btn-lang" href="#" hreflang="ar" lang="ar">العربية</a>
   <button class="ghost" id="btn-setup" type="button" hidden data-i="Setup">Setup</button>
   <button class="ghost" id="btn-reset" type="button" hidden data-i="Start over">Start over</button>
+  <button class="solid" id="btn-build" type="button" hidden><span data-i="Build your own">Build your own</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 </header>
 
 <main id="main">
@@ -402,6 +422,7 @@ body{font-family:'Manrope','Cairo',system-ui,-apple-system,sans-serif}
     </section>
 
     <section class="view" id="v-dash">
+      <div class="demohd" id="demohd" hidden><div class="card"><div class="tx"><div class="eb" data-i="Sample report">Sample report</div><h2 data-i="This is what you will get">This is what you will get</h2><p data-i="Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.">Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.</p></div><button class="solid bigcta go-demo" type="button"><span data-i="Build your own">Build your own</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
       <div class="brk">
         <span class="bn">2</span><h3 data-i="Dashboard">Dashboard</h3>
         <div class="brkb">
@@ -414,6 +435,7 @@ body{font-family:'Manrope','Cairo',system-ui,-apple-system,sans-serif}
         <div id="dash"></div>
         <div class="sampveil" id="veil" hidden><div class="note"><span><b data-i="Sample figures">Sample figures</b><span data-i="Enter your figures to see your review">Enter your figures to see your review</span></span><button class="solid" id="veil-ok" type="button" data-i="OK">OK</button></div></div>
       </div>
+      <div class="demoft" id="demoft" hidden><div class="card"><h2 data-i="Ready to see your own numbers?">Ready to see your own numbers?</h2><button class="solid bigcta go-demo" type="button"><span data-i="Build your own">Build your own</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
     </section>
   </section>
 </main>
@@ -463,7 +485,10 @@ var DICT={
   'Copy this link':'انسخ هالرابط','e.g. Social Media Management':'مثال: إدارة السوشال ميديا',
   'Social Media Management':'إدارة السوشال ميديا','SEO':'تحسين محركات البحث','Website Development':'تطوير المواقع',
   'Brand Guidelines Development':'دليل الهوية البصرية','Logo Design':'تصميم الشعار',
-  'Photography':'التصوير','Videography':'تصوير الفيديو'
+  'Photography':'التصوير','Videography':'تصوير الفيديو',
+  'Build your own':'ابنِ تقريرك','Sample report':'تقرير تجريبي','This is what you will get':'هذا اللي بتحصل عليه',
+  'Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.':'استوديو نورلاين وكالة من وحي الخيال. جرّب الأزرار، وبعدها ابنِ تقريرك بأرقامك.',
+  'Ready to see your own numbers?':'جاهز تشوف أرقامك؟'
 };
 function tl(s){ return AR && DICT[s] ? DICT[s] : s; }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -507,6 +532,7 @@ function mk(label,pre){
   return {id:nid(),pre:pre||'',name:pre?'':label,v:{},o:{},s:sampleFor(PRE[pre]||DEF)};
 }
 var st=fresh();
+var demo=false;
 function nm(m){ return m.name || (m.pre?tl(m.pre):'') || tl('Untitled'); }
 function bizName(){ return st.biz || tl('Your business'); }
 
@@ -611,10 +637,11 @@ function barHTML(o){
 }
 /* revenue month by month: one point for every month shown (a lone month is just a point, as in Power BI) */
 var gid=0;
+var CHW=614;
 function areaChart(m,w){
   var N=w, a=mon(m,'r').slice(12-N).map(function(v){ return v===null?0:v; }), i;
   var mx=Math.max.apply(null,a), mn=Math.min.apply(null,a); if(!(mx>0)) return '';
-  var W=614,H=180,pl=22,pr=22,pt=19,pb=22,base=H-pb, rg=mx-mn, lo, hi;
+  var W=CHW,H=180,pl=22,pr=22,pt=19,pb=22,base=H-pb, rg=mx-mn, lo, hi;
   if(N===1){ lo=0; hi=mx; } else if(rg===0){ lo=mx*.8; hi=mx*1.2; } else { lo=Math.max(0,mn-rg*.5); hi=mx; }
   var X=function(k){ return N===1 ? (pl+W-pr)/2 : pl+(W-pl-pr)*k/(N-1); };
   var Y=function(v){ return pt+(base-pt)*(1-(v-lo)/(hi-lo)); };
@@ -717,7 +744,7 @@ function pageHTML(rows,first,rv){
 function renderDash(){
   var rv=review();
   $('dash').innerHTML=pageHTML(rv.rows,true,rv);
-  $('veil').hidden=!anySample()||veilOff;
+  $('veil').hidden=demo||!anySample()||veilOff;
 }
 
 /* ═══════════ the editor ═══════════ */
@@ -759,6 +786,7 @@ function updateHeads(){
 /* ═══════════ saving ═══════════ */
 var saveT=null;
 function save(){
+  if(demo) return;
   clearTimeout(saveT);
   saveT=setTimeout(function(){
     try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){}
@@ -925,6 +953,24 @@ function setStage(s){
 function enterPlan(){
   initSettings(); renderEditor(); renderDash(); setStage('plan'); markSeg();
 }
+/* first visit: a finished sample report to play with, and a big way in to build your own */
+function enterDemo(){
+  demo=true;
+  st=fresh(); st.biz=AR?'استوديو نورلاين':'Northline Studio'; st.per=12; st.built=true;
+  st.ms=['Social Media Management','SEO','Website Development','Logo Design','Photography'].map(function(n){ return mk(n,n); });
+  document.body.classList.add('demo'); $('stage-plan').classList.add('demo');
+  $('demohd').hidden=false; $('demoft').hidden=false; $('btn-build').hidden=false;
+  enterPlan(); $('btn-setup').hidden=$('btn-reset').hidden=true;
+}
+function leaveDemo(){
+  demo=false; st=fresh(); openId=null;
+  document.body.classList.remove('demo'); $('stage-plan').classList.remove('demo');
+  $('demohd').hidden=true; $('demoft').hidden=true; $('btn-build').hidden=true;
+  initSettings(); qInit(); setStage('start');
+  if(window.gtag) gtag('event','demo_build_own',{tool:'service_review',lang:LANG});
+}
+$('btn-build').addEventListener('click',leaveDemo);
+[].forEach.call(document.querySelectorAll('.go-demo'),function(b){ b.addEventListener('click',leaveDemo); });
 $('btn-setup').addEventListener('click',function(){ qInit(); setStage('start'); });
 $('btn-reset').addEventListener('click',function(){
   if(!confirm(tl('Start again? This clears your figures.'))) return;
@@ -978,27 +1024,40 @@ $('btn-share').addEventListener('click',function(){
 /* ═══════════ print and Save as PDF ═══════════
    Pages are built off-screen: totals and highlights with the first three services, then four to a page,
    each kept to exactly one A4 landscape sheet. The period shown on screen is the period printed. */
-var PW=1054, PH=725;
-function chunks(){
-  var rv=review(), out=[], rows=rv.rows.slice(), first=true;
-  do{
-    var n=first?2:3; out.push({rows:rows.splice(0,n),first:first}); first=false;
-  }while(rows.length);
-  return {rv:rv,pages:out};
-}
+var PW=725, PH=1054, PAGEW=940, PAGEH=1362;
+function topOf(el){ return el.getBoundingClientRect().top; }
+/* fill each portrait page with as many services as fit; the next ones continue on the next page */
 function buildHost(cls){
-  var host=document.createElement('div'), c=chunks(); host.className=cls+' measure';
-  c.pages.forEach(function(p){
+  var rv=review(), keep=CHW; CHW=434;
+  var probe=document.createElement('div'); probe.className='probehost';
+  probe.innerHTML=headHTML()+stripHTML(rv)+stackHTML(rv)+rv.rows.map(function(x){ return rowHTML(x,rv); }).join('')+footHTML()+'</div>';
+  document.body.appendChild(probe);
+  var dp=probe.firstElementChild, kids=[].slice.call(dp.children), cs=getComputedStyle(dp);
+  var padB=parseFloat(cs.paddingBottom)||0, topPad=kids[0].getBoundingClientRect().top-dp.getBoundingClientRect().top;
+  var nHead=1, nExtra=0; while(kids[nHead+nExtra] && !kids[nHead+nExtra].classList.contains('sr') && !kids[nHead+nExtra].classList.contains('dfoot')) nExtra++;
+  var rowsAt=nHead+nExtra, foot=kids[kids.length-1];
+  var hOf=function(i){ return (kids[i+1]?topOf(kids[i+1]):topOf(foot))-topOf(kids[i]); };
+  var headH=0,extraH=0,k; for(k=0;k<nHead;k++) headH+=hOf(k); for(k=nHead;k<rowsAt;k++) extraH+=hOf(k);
+  var footH=foot.offsetHeight+10+padB, rowH=[]; for(k=rowsAt;k<kids.length-1;k++) rowH.push(hOf(k));
+  probe.remove();
+  var top=topPad, pages=[], left=rv.rows.slice(), first=true, ri=0;
+  do{
+    var room=PAGEH-top-headH-footH-(first?extraH:0), take=[], used=0;
+    while(left.length){ var h=rowH[ri]; if(take.length && used+h>room) break; take.push(left.shift()); used+=h; ri++; }
+    pages.push({rows:take,first:first}); first=false;
+  }while(left.length);
+  var host=document.createElement('div'); host.className=cls+' measure';
+  pages.forEach(function(p){
     var wrap=document.createElement('div'); wrap.className='apage';
-    wrap.innerHTML=pageHTML(p.rows,p.first,c.rv); host.appendChild(wrap);
+    wrap.innerHTML=pageHTML(p.rows,p.first,rv); host.appendChild(wrap);
   });
-  document.body.appendChild(host); return host;
+  CHW=keep; document.body.appendChild(host); return host;
 }
 function printNow(){
   var host=buildHost('printhost'), keep=document.title;
   [].forEach.call(host.querySelectorAll('.apage'),function(pg){
-    var d=pg.firstElementChild, h=d.offsetHeight, k=Math.min(PW/1120,PH/h,1)*0.97;
-    d.style.transform='scale('+k+')'; d.style.marginLeft=Math.max(0,(PW-1120*k)/2)+'px';
+    var d=pg.firstElementChild, k=Math.min(PW/PAGEW,PH/PAGEH,1)*0.97;
+    d.style.transform='scale('+k+')'; d.style.marginLeft=Math.max(0,(PW-PAGEW*k)/2)+'px';
   });
   host.classList.remove('measure');
   document.title=tl('Service Review')+' - '+bizName();
@@ -1022,11 +1081,11 @@ function savePDF(){
   toast(tl('Preparing your PDF…'));
   pdfReady().then(function(){
     var host=buildHost('pdfhost'), pages=[].slice.call(host.querySelectorAll('.dpage'));
-    var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}), chain=Promise.resolve();
+    var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'}), chain=Promise.resolve();
     pages.forEach(function(n,i){
       chain=chain.then(function(){
         return window.html2canvas(n,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(cv){
-          var W=297,H=210,M=8,r=Math.min((W-2*M)/cv.width,(H-2*M)/cv.height),w=cv.width*r,h=cv.height*r;
+          var W=210,H=297,M=8,r=Math.min((W-2*M)/cv.width,(H-2*M)/cv.height),w=cv.width*r,h=cv.height*r;
           if(i>0) doc.addPage();
           doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',(W-w)/2,M,w,h);
         });
@@ -1060,7 +1119,7 @@ if(location.hash.indexOf('#p=')===0){
 }
 var loaded=shared||load();
 if(loaded){ st=loaded; if(WINS.indexOf(st.per)<0) st.per=12; if(typeof st.end!=='number') st.end=defEnd(); initSettings(); if(st.built){ enterPlan(); } else { qInit(); setStage('start'); } }
-else { initSettings(); qInit(); setStage('start'); }
+else { enterDemo(); }
 
 /* analytics, same setup as the rest of the site */
 (function(){
