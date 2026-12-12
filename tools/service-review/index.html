@@ -249,8 +249,8 @@ html.l2 .sr .dnw{grid-column:3;justify-content:flex-end}
 .pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;margin-top:7px}
 .pill.good{background:#DDF2E8;color:#0A6B42}
 .pill.bad{background:#FBE3E7;color:#A8283C}
-.tg{display:flex;flex-wrap:nowrap;gap:6px}
-.tg .pill{margin-top:0;height:27px;padding:0 12px;font-size:12.5px;white-space:nowrap}
+.tg{display:flex;flex-wrap:nowrap;gap:4px}
+.tg .pill{margin-top:0;height:20px;padding:0 8px;font-size:10.5px;white-space:nowrap}
 .dn{position:relative;width:180px;direction:ltr}
 .dn svg{display:block;width:180px;height:180px}
 .dn .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
@@ -422,7 +422,7 @@ body{font-family:'Manrope','Cairo',system-ui,-apple-system,sans-serif}
     </section>
 
     <section class="view" id="v-dash">
-      <div class="demohd" id="demohd" hidden><div class="card"><div class="tx"><div class="eb" data-i="Sample report">Sample report</div><h2 data-i="This is what you will get">This is what you will get</h2><p data-i="Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.">Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.</p></div><button class="solid bigcta go-demo" type="button"><span data-i="Build your own">Build your own</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+      <div class="demohd" id="demohd" hidden><div class="card"><div class="tx"><div class="eb" data-i="Sample report">Sample report</div><h2 data-i="This is what you will get">This is what you will get</h2><p data-i="InCon Media is a made-up agency. Try the buttons, then build yours with your own numbers.">InCon Media is a made-up agency. Try the buttons, then build yours with your own numbers.</p></div><button class="solid bigcta go-demo" type="button"><span data-i="Build your own">Build your own</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
       <div class="brk">
         <span class="bn">2</span><h3 data-i="Dashboard">Dashboard</h3>
         <div class="brkb">
@@ -487,7 +487,7 @@ var DICT={
   'Brand Guidelines Development':'دليل الهوية البصرية','Logo Design':'تصميم الشعار',
   'Photography':'التصوير','Videography':'تصوير الفيديو',
   'Build your own':'ابنِ تقريرك','Sample report':'تقرير تجريبي','This is what you will get':'هذا اللي بتحصل عليه',
-  'Northline Studio is a made-up agency. Try the buttons, then build yours with your own numbers.':'استوديو نورلاين وكالة من وحي الخيال. جرّب الأزرار، وبعدها ابنِ تقريرك بأرقامك.',
+  'InCon Media is a made-up agency. Try the buttons, then build yours with your own numbers.':'InCon Media وكالة من وحي الخيال. جرّب الأزرار، وبعدها ابنِ تقريرك بأرقامك.',
   'Ready to see your own numbers?':'جاهز تشوف أرقامك؟'
 };
 function tl(s){ return AR && DICT[s] ? DICT[s] : s; }
@@ -956,8 +956,16 @@ function enterPlan(){
 /* first visit: a finished sample report to play with, and a big way in to build your own */
 function enterDemo(){
   demo=true;
-  st=fresh(); st.biz=AR?'استوديو نورلاين':'Northline Studio'; st.per=12; st.built=true;
-  st.ms=['Social Media Management','SEO','Website Development','Logo Design','Photography'].map(function(n){ return mk(n,n); });
+  st=fresh(); st.biz='InCon Media'; st.per=12; st.built=true;
+  /* hand-set figures so that the highest and the lowest revenue, profit and margin each land on a different service */
+  var DEMO={
+    'Social Media Management':{opm:6,  aov:2750, mg:.55,f:PRE['Social Media Management'].f},
+    'SEO':                    {opm:3,  aov:3250, mg:.65,f:PRE['SEO'].f},
+    'Website Development':    {opm:1.2,aov:16300,mg:.09,f:PRE['Website Development'].f},
+    'Logo Design':            {opm:3,  aov:1320, mg:.45,f:PRE['Logo Design'].f},
+    'Photography':            {opm:2,  aov:2650, mg:.10,f:PRE['Photography'].f}
+  };
+  st.ms=Object.keys(DEMO).map(function(n){ var m=mk(n,n); m.s=sampleFor(DEMO[n]); return m; });
   document.body.classList.add('demo'); $('stage-plan').classList.add('demo');
   $('demohd').hidden=false; $('demoft').hidden=false; $('btn-build').hidden=false;
   enterPlan(); $('btn-setup').hidden=$('btn-reset').hidden=true;
