@@ -454,7 +454,7 @@ var DICT={
   '1 month':'شهر','3 months':'3 أشهر','6 months':'6 أشهر','12 months':'12 شهر',
   'Clients / orders':'العملاء / الطلبات','Revenue':'الإيراد','Cost':'التكلفة','Profit':'الربح',
   'Total revenue':'إجمالي الإيراد','Orders':'الطلبات','Margin':'الهامش','Average order':'متوسط الطلب',
-  'of revenue':'من الإيراد','Highest':'أعلى','Lowest':'أقل','OK':'تمام','Total profit':'إجمالي الربح','Net margin':'صافي الهامش','Where the revenue goes':'وين يروح الإيراد','Revenue by month':'الإيراد حسب الشهر','Latest month':'آخر شهر','Monthly pace':'الوتيرة الشهرية','mo':'شهر',
+  'of revenue':'من الإيراد','of total revenue':'من إجمالي الإيراد','Highest':'أعلى','Lowest':'أقل','OK':'تمام','Total profit':'إجمالي الربح','Net margin':'صافي الهامش','Where the revenue goes':'وين يروح الإيراد','Revenue by month':'الإيراد حسب الشهر','Latest month':'آخر شهر','Monthly pace':'الوتيرة الشهرية','mo':'شهر',
   'Average revenue per month over each period':'متوسط الإيراد بالشهر خلال كل فترة',
   'Enter your figures for this period':'اكتب أرقام هالفترة',
   'Built with':'مبني بـ','Your business':'شغلك','Untitled':'بدون اسم',
@@ -581,15 +581,21 @@ function tagsHTML(x){
   return '<div class="tg">'+x.tags.map(function(t){ return '<span class="pill '+t.c+'">'+esc(tl(t.c==='good'?'Highest':'Lowest'))+' '+esc(tl(t.k)).toLowerCase()+'</span>'; }).join('')+'</div>';
 }
 /* one colour per service (never green or red, those mean good and bad), used in the stacked chart and the donuts */
-var PAL=['#F5A524','#38A3E8','#9A63E6','#C13FA8','#12B5CB','#B07A4F','#D4B2F4','#E7C340','#0F2B6B','#7A3E8E'];
+var PAL=['#F2883A','#2F9BDB','#8B67DE','#24456F','#0FA3B1','#B07A4F','#6FB1C9','#7A3E8E','#5C6B8A','#C9A27A'];
 function colorOf(m){ return PAL[Math.max(0,st.ms.indexOf(m))%PAL.length]; }
 function donutHTML(m,o,rv){
-  /* this service in its own colour, everything else in light grey, from 12 o'clock */
-  var share=rv.R>0 ? Math.max(0,Math.min(1,o.r/rv.R)) : 0, C=2*Math.PI*46, a=share*C, col=colorOf(m);
-  return '<div class="dn"><svg viewBox="6 6 108 108" role="img" aria-label="'+esc(nm(m))+' '+pc(share)+'">'+
-    '<circle cx="60" cy="60" r="46" fill="none" stroke="#E4E3EA" stroke-width="16"/>'+
-    (a>0 ? '<circle cx="60" cy="60" r="46" fill="none" stroke="'+col+'" stroke-width="16" stroke-dasharray="'+a.toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 60 60)"/>' : '')+
-    '</svg><div class="mid"><b>'+plain(pc(share))+'</b><span>'+esc(tl('of revenue'))+'</span></div></div>';
+  /* every donut has the same slices in the same order (highest revenue first, from 12 o'clock); only this service's slice is coloured, the others the same light grey, a small gap between slices */
+  var share=rv.R>0 ? Math.max(0,Math.min(1,o.r/rv.R)) : 0, C=2*Math.PI*46, acc=0, rings='';
+  var seq=rv.ok.filter(function(x){ return x.o.r>0; }).map(function(x){ return {m:x.m,o:x.o,me:x.m===m?1:0}; });
+  var gap=seq.length>1 ? 2.4 : 0;
+  seq.forEach(function(e){
+    var len=rv.R>0 ? Math.max(0,e.o.r)/rv.R*C : 0; if(len<=0) return;
+    var dr=Math.max(0.5,len-gap);
+    rings+='<circle cx="60" cy="60" r="46" fill="none" stroke="'+(e.me?colorOf(m):'#E4E3EA')+'" stroke-width="16" stroke-dasharray="'+dr.toFixed(2)+' '+(C-dr+0.01).toFixed(2)+'" stroke-dashoffset="'+(-(acc+gap/2)).toFixed(2)+'" transform="rotate(-90 60 60)"/>';
+    acc+=len;
+  });
+  return '<div class="dn"><svg viewBox="6 6 108 108" role="img" aria-label="'+esc(nm(m))+' '+pc(share)+'">'+rings+
+    '</svg><div class="mid"><b>'+plain(pc(share))+'</b><span>'+esc(tl('of total revenue'))+'</span></div></div>';
 }
 function barHTML(o){
   /* the whole bar is this service's revenue, split into what it cost and what is left as profit */
